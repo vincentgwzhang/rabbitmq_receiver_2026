@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: rabbitmq_receiver_2026
+
+  main:
+    banner-mode: off
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: 1q2w3e4R
+    virtual-host: /
+    listener:
+      direct:
+        acknowledge-mode: manual
+        prefetch: 1
+
+app:
+  rabbitmq:
+    exchange: order.exchange
+    routing-key: order.created
+
+server:
+  port: 48081
